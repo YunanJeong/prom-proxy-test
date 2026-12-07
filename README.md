@@ -127,6 +127,12 @@ agent {
     command: ["-Dproxy.internal.maxUnzippedContentSizeMBytes=50"]
 ```
 
+- 확인: Proxy에 직접 요청해 응답 크기와 시간을 본다. `bytes`가 한도보다, `time`이 scrape timeout보다 충분히 작으면 된다.
+
+```sh
+curl -s -o /dev/null -w 'bytes=%{size_download} time=%{time_total}s code=%{http_code}\n' http://<proxy 주소>:9101/<path>
+```
+
 ## 중앙 Prometheus 설치 (사설망 바깥)
 
 ```sh
