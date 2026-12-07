@@ -108,6 +108,25 @@ agent {
 - 설정 가능한 전체 옵션과 기본값: [config/config.conf](https://github.com/pambrose/prometheus-proxy/blob/master/config/config.conf)
   - master 기준이므로, 사용 중인 이미지 버전의 태그로 바꿔서 확인
 
+### 응답이 10MB를 넘는 경우 (응답 크기 한도 조정)
+
+- Agent와 Proxy는 scrape 응답 크기를 기본 10MB로 제한한다. 이를 넘는 응답은 버려지고, 해당 target은 down이 된다.
+  - Agent 로그: `Content size exceeds maximum allowed size of 10485760 bytes`
+- federation은 클러스터 전체 시계열을 한 번에 가져오므로 이 한도를 넘기 쉽다.
+- Agent와 Proxy의 한도를 함께 늘린다.
+
+```hocon
+# agent.conf
+agent {
+  http.maxContentLengthMBytes: 50
+}
+```
+
+```yaml
+# docker-compose.proxy.yaml. 환경변수가 없는 설정이라 -D 인자로 넘긴다
+    command: ["-Dproxy.internal.maxUnzippedContentSizeMBytes=50"]
+```
+
 ## 중앙 Prometheus 설치 (사설망 바깥)
 
 ```sh

@@ -28,3 +28,6 @@ services:
       ADMIN_ENABLED: "false"   # 관리자 포트 비활성화
       METRICS_ENABLED: "true"  # 메트릭 활성화
 
+    # agent가 압축해 보낸 응답을 푼 뒤의 크기 한도 MB (default 10). agent 설정의 maxContentLengthMBytes와 맞출 것
+    command: ["-Dproxy.internal.maxUnzippedContentSizeMBytes=50"]
+
